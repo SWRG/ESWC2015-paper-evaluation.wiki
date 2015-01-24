@@ -27,4 +27,4 @@ The 1% DBPEDIA dataset can be created from the 10% dataset by keeping the first 
 and keeping the first output file. The file should be renamed to 'benchmark_1.nt'.
 
 ###Automated evaluation script
-We have prepared a script that takes as input the 4 DBPEDIA datasets (namely 1%, 10%, 50% and 100%) and outputs all RDF-type summary graphs, executes queries against the graphs, measures execution time and creates the scalability plots. (url comming soon)
+We have prepared a script that takes as input the 4 DBPEDIA datasets (namely benchmark_1.nt, benchmark_10.nt, benchmark_50.nt and benchmark_100.nt) and creates all RDF-type summary graphs, executes queries against the graphs, measures execution time and creates the scalability plot. The script can be found at [automated_evaluation.py](https://github.com/SWRG/ESWC2015-paper-evaluation/blob/master/automated_evaluation.py)
