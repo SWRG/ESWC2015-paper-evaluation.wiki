@@ -20,7 +20,7 @@ The datasets used for the evaluation can be downloaded from the links below:
 * The 50% DBPEDIA dataset: http://benchmark.dbpedia.org/benchmark_50.nt.bz2
 * The 10% DBPEDIA dataset: http://benchmark.dbpedia.org/benchmark_10.nt.bz2
 
-The 1% DBPEDIA dataset can be created from the 10% dataset by keeping the first 1537384 triples. This is done by using the split command
+The 1% DBPEDIA dataset can be created from the 10% dataset by keeping the first 1537384 triples. This is done by using the head command
 
     head -1537384 benchmark_10.nt > benchmark_1.nt
 
