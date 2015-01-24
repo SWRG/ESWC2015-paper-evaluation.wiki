@@ -1,15 +1,13 @@
 #Evaluation
 ###Time measurements
 The time measurements were taken by running the scripts on a desktop computer having the following characteristics:
-* CPU: AMD Phenom II 965
+* CPU: AMD Phenom II X4 965
 * RAM: 12GB DDR3
 * OS: Ubuntu Linux 14.04, kernel version: 3.13.0-44-generic
 
 ###Node identification
 The execution of a query against an RDF-type summary graph consists of three steps: identification of the given typed nodes, calculation of the shortest path between these nodes and conversion of the path to the corresponding SPARQL 1.0 query. The identification step involves retrieving a list of (possibly composite) nodes that contain the given RDF-type and selecting one from this list. Since there is no semantic difference among the nodes in the list we can select any node as long as we use the same node (as an edndpoint) across all RDF-type summary graphs.
 For the purposes of the evaluation we have to identify two nodes: one corresponding to the RDF type before the Property Path in the SPARQL 1.1 example query and one corresponding to the RDF type before the Property Path.
-Algorithm Dijkstra complexity O(V^2)
-The identification of the node is done manually by inspecting the 
 ###Explanation of the time decrease in the plot
 The time measurement depends mainly on the running time of the shortest-path algorithm. Since the 50% dataset contains less triples than the 100% dataset, the corresponding RDF-type summary graphs may contain different shortest paths between the same endpoints. This means that the algorithm would have to examine more nodes (in the RDF-type summary graph of the 50% dataset) in order to find the shortest path. As a result, the query execution time could be greater in the 50% dataset than in the 100% dataset. Therefore, the execution time of the navigational query is independant of the RDF graph size. Instead, it depends on the size of the RDF-type summary which, in turn, is proportional to the number of predicates it contains.
 If there is no path between the endpoints, the Dijkstra algorithm is expected to take more time to finish due to visiting a large number of nodes. The complexity is O(V^2)
