@@ -5,15 +5,14 @@ The time measurements were taken by running the scripts on a desktop computer ha
 * RAM: 12GB DDR3
 * OS: Ubuntu Linux 14.04, kernel version: 3.13.0-44-generic
 
-###Node identification
+###Querying the RDF-type summary graph
 The execution of a query against an RDF-type summary graph consists of three steps:
 
 1. identification of the given typed nodes,
 1. calculation of the shortest path between these nodes and 
 1. conversion of the path to the corresponding SPARQL 1.0 query.
 
-The identification step involves retrieving a list of (possibly composite) nodes that contain the given RDF-type and selecting one from this list. Since there is no semantic difference among the nodes in the list we can select any node as long as we use the same node (as an edndpoint) across all RDF-type summary graphs.
-The example SPARQL 1.1 query presented in the evaluation section of the paper contains two RDF types, one in the triple pattern preceding the Property Path (eg. <http://dbpedia.org/ontology/MusicalWork>) and one in the final triple pattern (eg. <http://dbpedia.org/ontology/MusicGenre>).
+The example query presented in the evaluation section of the paper is this:
 
     PREFIX dbonto: <http://dbpedia.org/ontology/>
     PREFIX dbp: <http://dbpedia.org/property/>
@@ -23,15 +22,20 @@ The example SPARQL 1.1 query presented in the evaluation section of the paper co
     ?b a dbonto:MusicGenre
     }
 
-During the identification step, we choose the following common nodes of the RDF-type summary graphs respectively:
+In the following paragraphs we give a more thorough analysis of the steps involved in the execution of this query to the RDF-type summary graphs.
+
+###Node identification
+The identification step involves retrieving a list of (possibly composite) nodes that contain the given RDF-type and selecting one from this list. Since there is no semantic difference among the nodes in the list, we can select anyone. However, we have to make sure this node exists in every RDF-type summary graph under consideration.
+
+The example SPARQL 1.1 query presented in the evaluation section of the paper contains two RDF types, one in the triple pattern preceding the Property Path (eg. <http://dbpedia.org/ontology/MusicalWork>) and one in the final triple pattern (eg. <http://dbpedia.org/ontology/MusicGenre>). During the identification step, we choose the following common nodes of the RDF-type summary graphs respectively:
 
 * 'http://dbpedia.org/ontology/Album^http://dbpedia.org/ontology/MusicalWork^http://www.w3.org/2002/07/owl#Thing^http://dbpedia.org/ontology/Work'
 * 'http://dbpedia.org/class/yago/PunkGenres^http://dbpedia.org/ontology/MusicGenre^http://www.w3.org/2002/07/owl#Thing'
 
-The first node corresponds to <http://dbpedia.org/ontology/MusicalWork>, while the second one corresponds to <http://dbpedia.org/ontology/MusicGenre>. 
+Both of the nodes are composite nodes. The '^' character is used as an RDF type delimiter inside composite nodes. The first node corresponds to <http://dbpedia.org/ontology/MusicalWork>, since it contains the same IRI. The second node corresponds to <http://dbpedia.org/ontology/MusicGenre> for the same reason. Prior to selecting these nodes we made sure they exist in every RDF-type summary graph under consideration. 
 
 ###Shortest path calculation
-After the identification step, a restricted shortest path algorithm is used in order to find the shortest path between the two nodes. The restriction imposed on the algorithm is that either the first or the last edge must be the same as the property contained in the Property Path triple of the SPARQL example query (eg. <http://dbpedia.org/property/stylisticOrigins>). The algorithm is based on Dijkstra's shortest path algorithm which has a complexity O(V^2), where V is the number of nodes in the graph.
+After the identification step, a restricted shortest path algorithm is used in order to find the shortest path between the two nodes. The restriction imposed on the algorithm is that either the first or the last edge of a candidate shortest path must be the same as the property contained in the Property Path of the example SPARQL query (eg. <http://dbpedia.org/property/stylisticOrigins>). The algorithm is based on Dijkstra's shortest path algorithm which has a complexity O(V^2), where V is the number of nodes in the graph.
 
 ###Path to SPARQL 1.0 conversion
 
